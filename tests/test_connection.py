@@ -62,9 +62,7 @@ def verify_api_call(token: str):
 
 
 if __name__ == "__main__":
-    log.info("=" * 50)
     log.info("WHOOP Connection Test")
-    log.info("=" * 50)
 
     check_env_vars()
     token = get_token()
