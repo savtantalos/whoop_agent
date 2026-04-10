@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — WHOOP Agent</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 60px auto;
+      padding: 0 24px;
+      color: #222;
+      line-height: 1.7;
+    }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    h2 { font-size: 18px; margin-top: 32px; }
+    p, li { color: #444; }
+    .updated { color: #888; font-size: 14px; margin-bottom: 32px; }
+    hr { border: none; border-top: 1px solid #e0e0e0; margin: 40px 0; }
+  </style>
+</head>
+<body>
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: April 2026</p>
+
+  <p>
+    This privacy policy describes how the <strong>WHOOP Agent</strong> application
+    ("the App") handles your data. The App is a personal-use tool that connects to
+    the WHOOP API to retrieve biometric data and generate personalized training and
+    diet recommendations.
+  </p>
+
+  <h2>1. Data Collected</h2>
+  <p>The App accesses the following data from your WHOOP account via the official WHOOP API:</p>
+  <ul>
+    <li>User profile (name, email)</li>
+    <li>Sleep data (duration, stages, performance score)</li>
+    <li>Recovery data (recovery score, HRV, resting heart rate)</li>
+    <li>Strain and cycle data</li>
+    <li>Workout data (type, duration, heart rate)</li>
+  </ul>
+
+  <h2>2. How Data Is Used</h2>
+  <p>
+    All data retrieved from the WHOOP API is used <strong>exclusively</strong> to generate
+    a personalized daily training and diet plan for the app owner. The data is processed
+    locally on your own machine and/or sent to the Anthropic Claude API to produce
+    the recommendations.
+  </p>
+
+  <h2>3. Data Storage</h2>
+  <p>
+    WHOOP OAuth tokens are stored locally in a file on your machine (<code>.whoop_tokens.json</code>).
+    No biometric data is stored persistently — it is fetched fresh on each run and
+    used only for that session's plan generation.
+  </p>
+
+  <h2>4. Third-Party Sharing</h2>
+  <p>
+    Your WHOOP biometric data is <strong>not</strong> sold, shared with, or disclosed to
+    any third parties, except as necessary to operate the App (i.e., the Anthropic API
+    for AI-generated recommendations). No data is used for advertising or analytics.
+  </p>
+
+  <h2>5. Who Has Access</h2>
+  <p>
+    This application is intended for personal use only by its owner. No other individuals
+    or organizations have access to your WHOOP data through this App.
+  </p>
+
+  <h2>6. Contact</h2>
+  <p>
+    If you have any questions about this policy, you can reach the app owner via the
+    GitHub repository associated with this project.
+  </p>
+
+  <hr>
+  <p style="font-size:13px;color:#aaa;">WHOOP Agent — Personal Use Application</p>
+
+</body>
+</html>
