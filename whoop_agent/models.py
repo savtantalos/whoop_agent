@@ -106,7 +106,7 @@ class SleepData:
 @dataclass(frozen=True)
 class RecoveryData:
     cycle_id: int
-    sleep_id: str
+    sleep_id: int
     score_state: str
     recovery_score: Optional[float]
     resting_heart_rate: Optional[float]
@@ -119,7 +119,7 @@ class RecoveryData:
         score = d.get("score") or {}
         return cls(
             cycle_id=d.get("cycle_id", 0),
-            sleep_id=d.get("sleep_id", ""),
+            sleep_id=d.get("sleep_id", 0),
             score_state=d.get("score_state", "UNKNOWN"),
             recovery_score=score.get("recovery_score"),
             resting_heart_rate=score.get("resting_heart_rate"),
@@ -209,7 +209,7 @@ class ZoneDurations:
 
 @dataclass(frozen=True)
 class WorkoutData:
-    id: str
+    id: int
     sport_id: int
     sport_name: str
     start: str

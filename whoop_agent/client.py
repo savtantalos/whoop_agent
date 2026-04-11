@@ -37,8 +37,21 @@ class WhoopClient:
 
     def _get(self, path: str, **params) -> dict:
         resp = self._session.get(f"{_BASE}{path}", params=params, timeout=15)
+        if resp.status_code == 401:
+            token = get_access_token()
+            self._session.headers.update({"Authorization": f"Bearer {token}"})
+            resp = self._session.get(f"{_BASE}{path}", params=params, timeout=15)
         resp.raise_for_status()
         return resp.json()
+
+    def close(self) -> None:
+        self._session.close()
+
+    def __enter__(self) -> "WhoopClient":
+        return self
+
+    def __exit__(self, *_) -> None:
+        self.close()
 
     # ── Individual endpoints ──────────────────────────────────────────────────
 

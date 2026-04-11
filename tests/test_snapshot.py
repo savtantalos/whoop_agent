@@ -5,6 +5,7 @@ Run with:
     .venv/bin/python tests/test_snapshot.py
 """
 
+import pytest
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -13,6 +14,7 @@ from whoop_agent.client import WhoopClient
 from whoop_agent.logger import log
 
 
+@pytest.mark.integration
 def test_snapshot() -> None:
     client = WhoopClient()
     snap = client.get_daily_snapshot()
@@ -82,7 +84,7 @@ def test_snapshot() -> None:
                 f"avg_hr={w.avg_heart_rate} bpm  "
                 f"max_hr={w.max_heart_rate} bpm  "
                 f"kj={w.kilojoule}  "
-                f"recorded={round(w.percent_recorded * 100, 1) if w.percent_recorded else 'N/A'}%  "
+                f"recorded={round(w.percent_recorded, 1) if w.percent_recorded is not None else 'N/A'}%  "
                 f"dist={w.distance_meter}m  "
                 f"start={w.start}"
             )
