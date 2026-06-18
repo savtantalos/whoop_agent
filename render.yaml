@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: whoop-agent
+    env: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: WHOOP_CLIENT_ID
+        sync: false
+      - key: WHOOP_CLIENT_SECRET
+        sync: false
+      - key: GMAIL_ADDRESS
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: RECIPIENT_EMAIL
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///data/whoop_agent.db
+
+  - type: cron
+    name: whoop-daily-scheduler
+    env: docker
+    schedule: "0 7 * * *"
+    dockerfilePath: ./Dockerfile
+    dockerCommand: python scheduler.py
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: WHOOP_CLIENT_ID
+        sync: false
+      - key: WHOOP_CLIENT_SECRET
+        sync: false
+      - key: GMAIL_ADDRESS
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: RECIPIENT_EMAIL
+        sync: false

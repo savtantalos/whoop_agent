@@ -5,7 +5,7 @@ Run with:
     .venv/bin/python tests/test_snapshot.py
 """
 
-import pytest
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -14,7 +14,7 @@ from whoop_agent.client import WhoopClient
 from whoop_agent.logger import log
 
 
-@pytest.mark.integration
+
 def test_snapshot() -> None:
     client = WhoopClient()
     snap = client.get_daily_snapshot()
